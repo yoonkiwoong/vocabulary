@@ -24,8 +24,8 @@ DEBUG_DIR = DATA_DIR / "debug"
 
 PDF_3000_PATH = SOURCES_DIR / "American_Oxford_3000.pdf"
 PDF_5000_PATH = SOURCES_DIR / "American_Oxford_5000_by_CEFR_level.pdf"
-DB_PATH = DATA_DIR / "oxford_words.db"
-JSONL_PATH = DATA_DIR / "oxford_words.jsonl"
+DB_PATH = DATA_DIR / "oxford-words.db"
+JSONL_PATH = DATA_DIR / "oxford-words.jsonl"
 
 CEFR_LEVELS = {"A1", "A2", "B1", "B2", "C1"}
 BASIC_POS = ["n", "v", "adj", "adv", "prep", "conj", "pron", "det", "exclam"]
