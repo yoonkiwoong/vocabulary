@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SRC_DB = REPO_ROOT / "data" / "oxford_words.db"
+SRC_DB = REPO_ROOT / "data" / "oxford-words.db"
 DST_DB = REPO_ROOT / "data" / "vocabulary.db"
 
 CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1"]

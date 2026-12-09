@@ -1,4 +1,5 @@
-name: Auto Version
+name: Version
+run-name: "Bump version — ${{ github.event.head_commit.message }}"
 
 on:
   push:

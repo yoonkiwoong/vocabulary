@@ -18,8 +18,8 @@ Oxford 3000·5000 PDF 2개를 파싱하여 **통합 단어 DB**를 생성한다.
 ```
 vocabulary/
 ├── data/
-│   ├── oxford_words.db       ← SQLite (Claude Code 스킬용 SQL 조회)
-│   ├── oxford_words.jsonl    ← JSONL (로컬 LLM 컨텍스트 주입용)
+│   ├── oxford-words.db       ← SQLite (Claude Code 스킬용 SQL 조회)
+│   ├── oxford-words.jsonl    ← JSONL (로컬 LLM 컨텍스트 주입용)
 │   └── debug/
 │       ├── multiline_merges.log    ← 멀티라인 병합 기록
 │       ├── artifact_removals.log   ← 5000 artifact 제거 기록
@@ -479,7 +479,7 @@ def postprocess_homonyms(rows: list[Row], log: list) -> list[Row]:
 ```python
 import json
 
-with open("data/oxford_words.jsonl", "w", encoding="utf-8") as f:
+with open("data/oxford-words.jsonl", "w", encoding="utf-8") as f:
     for row in rows:
         # ensure_ascii=False: 'résumé' 등 비-ASCII 단어를 \uXXXX 이스케이프 없이 그대로 저장
         # 가독성 + 로컬 LLM 컨텍스트 토큰 절감
@@ -641,10 +641,10 @@ python scripts/build_db.py
 
 DB 조회 검증:
 ```bash
-sqlite3 data/oxford_words.db "SELECT * FROM words WHERE base_word='ring' ORDER BY homonym_num, cefr;"
-sqlite3 data/oxford_words.db "SELECT cefr, source, COUNT(*) FROM words GROUP BY cefr, source;"
-sqlite3 data/oxford_words.db "SELECT * FROM words WHERE pos LIKE '%/%' ORDER BY pos;"  -- v4 슬래시 POS 점검
-sqlite3 data/oxford_words.db "SELECT * FROM words WHERE base_word='résumé';"  -- v4 비-ASCII 점검
+sqlite3 data/oxford-words.db "SELECT * FROM words WHERE base_word='ring' ORDER BY homonym_num, cefr;"
+sqlite3 data/oxford-words.db "SELECT cefr, source, COUNT(*) FROM words GROUP BY cefr, source;"
+sqlite3 data/oxford-words.db "SELECT * FROM words WHERE pos LIKE '%/%' ORDER BY pos;"  -- v4 슬래시 POS 점검
+sqlite3 data/oxford-words.db "SELECT * FROM words WHERE base_word='résumé';"  -- v4 비-ASCII 점검
 ```
 
 ---
